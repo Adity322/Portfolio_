@@ -24,7 +24,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
             <a href="/" className="font-display text-2xl font-medium">Aditya Kumar Singh<span className="text-accent">.</span></a>
             <div className="flex items-center gap-6 text-sm text-muted">
-              <a className="hidden hover:text-fg sm:inline" href="/#work">Work</a>
+              <a className="hidden hover:text-fg sm:inline" href="/#work">Projects</a>
+              <a className="hover:text-fg" href="/internship">Internship work</a>
               <a className="hidden hover:text-fg sm:inline" href="/#experience">Experience</a>
               <a className="hidden hover:text-fg sm:inline" href="/#skills">Skills</a>
               <a className="hover:text-fg" href="/#contact">Contact</a>

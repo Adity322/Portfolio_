@@ -1,0 +1,20 @@
+---
+title: Collaborative Mind Map
+summary: A mind-mapping tool built on tldraw where several people edit the same canvas at once and see each other's names beside their cursors.
+stack: [Next.js, TypeScript, tldraw]
+category: Client work
+order: 3
+---
+
+## Overview
+A shared mind-mapping canvas built during my internship at Arinova Studio.
+
+## What I built
+- A mind map on tldraw that several people can edit at the same time.
+- Live presence, so each collaborator's name appears next to their cursor.
+
+## A problem I solved
+Several people needed to work on one canvas at the same time without losing track of who was doing what. That meant making one person's changes appear for everyone, and showing whose cursor is whose. I built the shared editing on tldraw so changes from one collaborator show up for the others, and added live presence so every cursor carries its owner's name.
+
+## What I learned
+Collaboration is a different kind of problem from a normal form-and-save feature. The state changes constantly and comes from several people at once, so I had to think about shared state, presence, and what each user should see at any moment. I also learned to test it with more than one browser open at the same time.

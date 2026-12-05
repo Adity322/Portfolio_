@@ -20,4 +20,4 @@ A wholesale platform with three user types (admin, vendor and retailer), built d
 Clothing categories carry different GST rates, so one flat rate would make invoices wrong. I made GST a property of the category, set when the category is created, with a default of 5%. If a rate is entered for the category it is used, otherwise the default applies. Billing always has a valid rate, and the rate only has to be entered once.
 
 ## What I learned
-While working on this project i learned how to design the API in efficient manner so it does not cause any huge server load. 
+Building the whole backend taught me that an API is only as efficient as the queries behind it. I learned to add database indexes on the fields that are searched and filtered most, to paginate list endpoints instead of returning everything, and to select only the fields each screen needs, so the server stays fast as traffic grows. I also learned to put real business rules, such as GST by category and Minimum Order Quantity, into the data model itself, so each rule lives in one place and billing stays correct.

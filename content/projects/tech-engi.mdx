@@ -1,0 +1,22 @@
+---
+title: Tech Engi
+summary: A platform for hiring engineers for projects. I built skill-based engineer matching with Ollama, an affiliate program and promo codes.
+stack: [Next.js, TypeScript, Prisma, PostgreSQL, Ollama]
+category: Client work
+order: 4
+---
+
+## Overview
+A platform where clients find engineers for their projects, built during my internship at Arinova Studio.
+
+## What I built
+- **Skill-based matching:** Shortlists engineers whose skills match the project's required skills, then a local Ollama model picks the 5 best fits.
+- **Affiliate program:** Admin-created referral links with percentage or fixed commissions, automatic credit when a referred user pays, and a dashboard with withdrawal requests.
+- **Promo codes:** Admin-created discount codes with an optional expiry and usage limit, checked on the server and applied to the advance payment.
+- **Safe payments logic:** Commissions, withdrawals and promo redemptions run inside database transactions, so nothing is credited or spent twice.
+
+## A problem I solved
+A language model can't be trusted to search a whole list of engineers on its own. I split matching into two stages: a plain skill filter shortlists the top 20, then Ollama ranks only that shortlist and replies in strict JSON. If Ollama is down or the reply is unreadable, the API returns a clear error instead of crashing.
+
+## What I learned
+A language model works best as one step inside a system, not the whole system. I learned to pair a filter with the model to keep results relevant, to treat model failures as a normal case, and to protect money logic with database transactions.

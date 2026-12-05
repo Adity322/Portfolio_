@@ -16,10 +16,12 @@ export const experience = [
     title: "Full Stack Developer Intern",
     period: "Jun 2026 to Nov 2026",
     points: [
-      "Built a real-time team messaging module (Next.js, TypeScript, Socket.IO) with direct messages, channels, thread replies, notifications and typing indicators on a live client project.",
-      "Developed the entire backend of a B2B wholesale platform serving about 1,000 to 2,000 daily visitors, with role-based access for admin, vendor and retailer (Prisma, PostgreSQL).",
-      "Designed a Minimum Order Quantity system with global, category and product-level rules and retailer-specific overrides.",
-      "Implemented JWT authentication with role-specific API guards and Redis sliding-window rate limiting on login and registration.",
+      "Built the entire backend of a B2B wholesale platform for admins, vendors and retailers, serving 2,000+ daily visitors, with role-based access, Minimum Order Quantity rules and category-based GST billing.",
+      "Built a real-time team chat system with direct messages, channels, threads, notifications and typing indicators.",
+      "Built a collaborative mind map on tldraw where several people edit together and see each other's names beside their cursors.",
+      "Built skill-based engineer matching with Ollama in Tech Engi, along with its affiliation flow and promo codes.",
+      "Secured the platform with JWT authentication, role-specific API guards and Redis rate limiting on login and registration.",
+      //"Used AI coding assistants (Claude Code, Cursor) to understand, debug and extend existing code faster.",
     ],
   },
   {
@@ -36,7 +38,7 @@ export const experience = [
 
 export const skills = [
   { group: "Languages", blurb: "The building blocks of software", items: ["JavaScript", "TypeScript", "Python", "C++"] },
-  { group: "Frontend", blurb: "Interfaces that feel fast and clear", items: ["Html","Css","React", "Next.js", "Tailwind CSS"] },
+  { group: "Frontend", blurb: "Interfaces that feel fast and clear", items: ["Html", "Css", "React", "Next.js", "Tailwind CSS"] },
   { group: "Backend", blurb: "APIs, authentication and real-time", items: ["Node.js", "Express", "REST API design", "JWT", "Socket.IO", "WebSockets"] },
   { group: "Data", blurb: "Schemas, queries and caching", items: ["PostgreSQL", "MongoDB", "Redis", "Prisma"] },
   { group: "Tooling", blurb: "Shipping and working efficiently", items: ["Git", "Docker", "Vercel", "Render", "Postman",] },

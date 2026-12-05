@@ -10,7 +10,7 @@ const h2 = "mb-12 mt-3 font-display text-4xl font-medium leading-tight tracking-
 const wrap = "mx-auto max-w-5xl px-6";
 
 export default function Home() {
-  const projects = getProjects();
+  const projects = getProjects().filter((p) => p.category !== "Client work");
   return (
     <main>
       <Hero />
@@ -23,6 +23,18 @@ export default function Home() {
         </Reveal>
         <Reveal delay={0.1}>
           <ProjectAccordion projects={projects} />
+        </Reveal>
+        <Reveal delay={0.15}>
+          <a
+            href="/internship"
+            className="mt-8 flex items-center justify-between gap-6 rounded-2xl border border-line bg-surface p-6 transition hover:-translate-y-0.5 hover:border-accent"
+          >
+            <span>
+              <span className="block font-display text-2xl font-medium">Internship work</span>
+              <span className="text-sm text-muted">B2B platform, real-time chat, collaborative mind map and Tech Engi at Arinova Studio</span>
+            </span>
+            <span className="whitespace-nowrap font-semibold text-accent">Read more →</span>
+          </a>
         </Reveal>
       </section>
 
@@ -96,7 +108,7 @@ export default function Home() {
         <Reveal className={wrap}>
           <p className={label}>Contact</p>
           <h2 className="mb-10 mt-3 font-display text-5xl font-medium leading-tight tracking-tight sm:text-7xl">
-            Let’s build something together.
+            I’d love to join your team.
           </h2>
           <p className="flex flex-wrap justify-center gap-3">
             <EmailButton className="rounded-xl bg-fg px-6 py-3 font-semibold text-bg transition hover:-translate-y-0.5" />

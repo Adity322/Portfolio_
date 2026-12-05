@@ -1,0 +1,24 @@
+---
+title: Real-time Team Chat
+summary: A messaging module with direct messages, public and private channels, threads, notifications and typing indicators, built for a live client project.
+stack: [Next.js, React, TypeScript, Socket.IO]
+category: Client work
+order: 2
+---
+
+## Overview
+A real-time messaging system built during my internship at Arinova Studio and used on a live project.
+
+## What I built
+- **Direct messages and channels:** One-to-one conversations and group channels in a single messaging interface, with messages delivered instantly over Socket.IO.
+- **Public and private channels:** Admins can create public channels that everyone can see, and private channels that are visible only to the people inside them. Anyone outside a private channel can't see it.
+- **Threads:** Replies attach to a specific message, so busy channels stay readable and side conversations don't bury the main one.
+- **Member management:** People can be added to and removed from channels, and the channel's visibility follows its member list.
+- **Notifications and typing indicators:** Users are notified of new messages, and can see in real time when someone is typing.
+- **Chat API:** The API routes behind the interface for sending messages, threads, members and notifications.
+
+## A problem I solved
+Messages appeared as sent on the sender's screen but never showed up for the receiver. The sender's side looked perfectly fine, which made the bug easy to miss. The cause was ordering: the interface marked a message as sent, and it was broadcast, before the server had actually saved it. I changed the flow so the server saves the message first and then emits it, and the sender's screen only shows "sent" once the server confirms. Until then the message shows as sending, so what the sender sees now matches what the receiver gets.
+
+## What I learned
+Real-time features are mostly about order and confirmation. A message is only really sent once the server has saved it, so the interface should show what actually happened, not what it hopes happened. Since then I design these flows as save, then broadcast, then confirm. I also learned to test the sender's view and the receiver's view as two separate things, because a feature can look correct from one side and be broken on the other. And building private channels taught me that visibility rules belong on the server, not only in the interface.
