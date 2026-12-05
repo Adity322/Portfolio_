@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import MobileMenu from "@/components/MobileMenu";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -21,14 +22,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="font-sans text-base leading-relaxed antialiased">
         <header className="sticky top-0 z-20 border-b border-line bg-bg/80 backdrop-blur-md">
-          <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-            <a href="/" className="font-display text-2xl font-medium">Aditya Kumar Singh<span className="text-accent">.</span></a>
-            <div className="flex items-center gap-6 text-sm text-muted">
-              <a className="hidden hover:text-fg sm:inline" href="/#work">Projects</a>
-              <a className="hover:text-fg" href="/internship">Internship work</a>
-              <a className="hidden hover:text-fg sm:inline" href="/#experience">Experience</a>
-              <a className="hidden hover:text-fg sm:inline" href="/#skills">Skills</a>
-              <a className="hover:text-fg" href="/#contact">Contact</a>
+          <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+            <a href="/" className="whitespace-nowrap font-display text-xl font-medium sm:text-2xl">
+              <span className="sm:hidden">Aditya</span>
+              <span className="hidden sm:inline">Aditya Kumar Singh</span>
+              <span className="text-accent">.</span>
+            </a>
+            <div className="flex items-center gap-4 text-sm text-muted sm:gap-6">
+              <div className="hidden items-center gap-6 sm:flex">
+                <a className="hover:text-fg" href="/#work">Projects</a>
+                <a className="hover:text-fg" href="/internship">Internship work</a>
+                <a className="hover:text-fg" href="/#experience">Experience</a>
+                <a className="hover:text-fg" href="/#skills">Skills</a>
+                <a className="hover:text-fg" href="/#contact">Contact</a>
+              </div>
+              <MobileMenu />
               <ThemeToggle />
             </div>
           </nav>

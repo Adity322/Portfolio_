@@ -19,8 +19,8 @@ export default function Hero() {
       <div className="hero-glow pointer-events-none absolute inset-0" />
       <div className="hero-dots pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-5xl px-6">
-        <motion.p {...item(0)} className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5 font-mono text-xs text-muted">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(34,160,107,.18)]" />
+        <motion.p {...item(0)} className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[11px] leading-tight text-muted sm:px-4 sm:text-xs">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(34,160,107,.18)]" />
           {profile.status}
         </motion.p>
         <motion.h1 {...item(1)} className="mt-7 max-w-3xl font-display text-5xl font-medium leading-[1.03] tracking-tight sm:text-7xl lg:text-[5.5rem]">
@@ -29,10 +29,10 @@ export default function Hero() {
         <motion.p {...item(2)} className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
           Third-year Computer Science student with two full-stack internships. I’ve built the backend of a B2B platform, a real-time chat system and a collaborative mind map, and I’m looking for internship and entry-level software engineering roles.
         </motion.p>
-        <motion.div {...item(3)} className="mt-9 flex flex-wrap gap-3">
-          <a href="#work" className="rounded-xl bg-fg px-6 py-3 font-semibold text-bg transition hover:-translate-y-0.5">View selected work</a>
-          <a href={profile.resume} className="rounded-xl border border-line bg-surface px-6 py-3 font-semibold transition hover:-translate-y-0.5">Download resume</a>
-          <a href="#contact" className="rounded-xl border border-line bg-surface px-6 py-3 font-semibold transition hover:-translate-y-0.5">Get in touch</a>
+        <motion.div {...item(3)} className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
+          <a href="#work" className="rounded-xl bg-fg px-6 py-3 text-center font-semibold text-bg transition hover:-translate-y-0.5">View selected work</a>
+          <a href={profile.resume} className="rounded-xl border border-line bg-surface px-6 py-3 text-center font-semibold transition hover:-translate-y-0.5">Download resume</a>
+          <a href="#contact" className="rounded-xl border border-line bg-surface px-6 py-3 text-center font-semibold transition hover:-translate-y-0.5">Get in touch</a>
         </motion.div>
         <motion.dl {...item(4)} className="mt-14 flex flex-wrap gap-x-12 gap-y-6">
           {stats.map((s) => (
