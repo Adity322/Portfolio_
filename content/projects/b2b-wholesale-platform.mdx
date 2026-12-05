@@ -1,0 +1,23 @@
+---
+title: B2B Wholesale Platform
+summary: A wholesale ordering platform for admins, vendors and retailers serving roughly 1,000 to 2,000 daily visitors. I built the entire backend.
+stack: [Next.js, TypeScript, Prisma, PostgreSQL, Redis]
+category: Client work
+order: 1
+---
+
+## Overview
+A wholesale platform with three user types (admin, vendor and retailer), built during my internship at Arinova Studio. It serves roughly 1,000 to 2,000 visitors a day.
+
+## What I built
+- The entire backend, using Next.js, TypeScript, Prisma and PostgreSQL.
+- Role-based access, so each user type sees and does only what it should.
+- A Minimum Order Quantity system with global, category and product-level rules, plus retailer-specific overrides.
+- JWT authentication with password hashing and role-specific API guards.
+- Redis sliding-window rate limiting on login and registration.
+
+## A problem I solved
+Clothing categories carry different GST rates, so one flat rate would make invoices wrong. I made GST a property of the category, set when the category is created, with a default of 5%. If a rate is entered for the category it is used, otherwise the default applies. Billing always has a valid rate, and the rate only has to be entered once.
+
+## What I learned
+While working on this project i learned how to design the API in efficient manner so it does not cause any huge server load. 
