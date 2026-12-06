@@ -35,3 +35,20 @@ body { background: var(--bg); color: var(--text); }
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
 }
+/* Ambient background (fills the empty side margins on wide screens) */
+.ambient-orb { position: absolute; width: 26rem; height: 26rem; border-radius: 9999px; filter: blur(80px); }
+.ambient-orb-left { left: -10rem; top: 25%; background: color-mix(in srgb, var(--accent) 30%, transparent); animation: orb-left 22s ease-in-out infinite alternate; }
+.ambient-orb-right { right: -10rem; top: 55%; background: color-mix(in srgb, var(--accent2) 28%, transparent); animation: orb-right 26s ease-in-out infinite alternate; }
+@keyframes orb-left { to { transform: translate(4rem, 18rem); } }
+@keyframes orb-right { to { transform: translate(-4rem, -20rem); } }
+
+.ambient-rail { position: absolute; top: 0; bottom: 0; width: 1px; overflow: hidden; background: linear-gradient(to bottom, transparent, var(--line) 15%, var(--line) 85%, transparent); }
+.ambient-rail::after { content: ""; position: absolute; left: 0; top: -140px; width: 1px; height: 140px; background: linear-gradient(to bottom, transparent, var(--accent), transparent); animation: rail-pulse 7s linear infinite; }
+.ambient-rail-b::after { animation-delay: -3.5s; }
+@keyframes rail-pulse { to { transform: translateY(calc(100vh + 140px)); } }
+
+.ambient-cursor { position: absolute; top: 0; left: 0; width: 500px; height: 500px; border-radius: 9999px; opacity: 0; transition: opacity .4s; will-change: transform; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb, .ambient-rail::after { animation: none; }
+}

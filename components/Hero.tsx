@@ -18,7 +18,7 @@ export default function Hero() {
     <section className="relative overflow-hidden pb-16 pt-24 sm:pt-28">
       <div className="hero-glow pointer-events-none absolute inset-0" />
       <div className="hero-dots pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto max-w-5xl px-6">
+      <div className="relative mx-auto max-w-6xl px-6">
         <motion.p {...item(0)} className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[11px] leading-tight text-muted sm:px-4 sm:text-xs">
           <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(34,160,107,.18)]" />
           {profile.status}

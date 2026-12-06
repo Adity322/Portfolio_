@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import AmbientBackground from "@/components/AmbientBackground";
 import MobileMenu from "@/components/MobileMenu";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="font-sans text-base leading-relaxed antialiased">
+        <AmbientBackground />
         <header className="sticky top-0 z-20 border-b border-line bg-bg/80 backdrop-blur-md">
           <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
             <a href="/" className="whitespace-nowrap font-display text-xl font-medium sm:text-2xl">
