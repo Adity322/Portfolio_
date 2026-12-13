@@ -41,10 +41,10 @@ export default function ProjectAccordion({ projects }: { projects: Project[] }) 
               aria-controls={`project-${p.slug}`}
               onClick={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className="flex w-full items-center gap-5 px-4 py-6 text-left sm:px-6"
+              className="flex w-full items-center gap-5 px-2 py-5 text-left sm:px-4"
             >
               <span className="w-8 font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
-              <span className={`font-display font-medium transition-all duration-300 ${open ? "text-4xl text-accent sm:text-5xl" : "text-2xl text-fg"}`}>
+              <span className={`font-display font-medium transition-all duration-300 ${open ? "text-3xl text-accent sm:text-4xl" : "text-xl text-fg"}`}>
                 {p.title}
               </span>
               <span className="ml-auto hidden font-mono text-xs text-muted sm:block">
@@ -63,7 +63,7 @@ export default function ProjectAccordion({ projects }: { projects: Project[] }) 
                   transition={{ duration: dur, ease: [0.2, 0.7, 0.2, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="grid items-center gap-8 px-4 pb-10 pt-2 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pl-[4.25rem]">
+                  <div className="grid items-center gap-8 px-4 pb-10 pt-2 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pl-[3.5rem]">
                     <div>
                       <p className="text-lg leading-relaxed text-muted">{p.summary}</p>
                       <p className="mt-5 flex flex-wrap gap-2">

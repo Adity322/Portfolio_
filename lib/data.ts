@@ -37,11 +37,11 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Languages", blurb: "The building blocks of software", items: ["JavaScript", "TypeScript", "Python", "C++"] },
-  { group: "Frontend", blurb: "Interfaces that feel fast and clear", items: ["Html", "Css", "React", "Next.js", "Tailwind CSS"] },
-  { group: "Backend", blurb: "APIs, authentication and real-time", items: ["Node.js", "Express", "REST API design", "JWT", "Socket.IO", "WebSockets"] },
-  { group: "Data", blurb: "Schemas, queries and caching", items: ["PostgreSQL", "MongoDB", "Redis", "Prisma"] },
-  { group: "Tooling", blurb: "Shipping and working efficiently", items: ["Git", "Docker", "Vercel", "Render", "Postman",] },
+  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "C++"] },
+  { group: "Frontend", items: ["Html", "Css", "React", "Next.js", "Tailwind CSS"] },
+  { group: "Backend", items: ["Node.js", "Express", "REST API design", "JWT", "Socket.IO", "WebSockets"] },
+  { group: "Data", items: ["PostgreSQL", "MongoDB", "Redis", "Prisma"] },
+  { group: "Tooling", items: ["Git", "Docker", "Vercel", "Render", "Postman",] },
 ];
 
 //export const exploring = ["LLM-powered features", "AI agents", "Workflow automation"];

@@ -2,41 +2,40 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/lib/data";
 
-const stats = [
-  { v: "2", l: "Full Stack Developer internships" },
-  { v: "300+", l: "Contributions on GitHub in 2026" },
+const facts = [
+  { k: "Studying", v: "B.Tech Computer Science, BRCM CET, 2028" },
+  { k: "Works in", v: "Next.js, TypeScript, Node.js, PostgreSQL" },
 ];
 
 export default function Hero() {
   const reduce = useReducedMotion();
   const item = (i: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 24 },
+    initial: reduce ? false : { opacity: 0, y: 14 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay: i * 0.12, ease: [0.2, 0.7, 0.2, 1] as const },
+    transition: { duration: 0.5, delay: i * 0.08, ease: [0.2, 0.7, 0.2, 1] as const },
   });
   return (
-    <section className="relative overflow-hidden pb-16 pt-24 sm:pt-28">
-      <div className="hero-glow pointer-events-none absolute inset-0" />
-      <div className="hero-dots pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <motion.p {...item(0)} className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[11px] leading-tight text-muted sm:px-4 sm:text-xs">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(34,160,107,.18)]" />
-          {profile.status}
-        </motion.p>
-        <motion.h1 {...item(1)} className="mt-7 max-w-3xl font-display text-5xl font-medium leading-[1.03] tracking-tight sm:text-7xl lg:text-[5.5rem]">
-          Full-stack developer ready to <em className="grad-text font-normal italic">ship</em> on your team.
-        </motion.h1>
-        <motion.p {...item(2)} className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-          Third-year Computer Science student with two full-stack internships. I’ve built the backend of a B2B platform, a real-time chat system and a collaborative mind map, and I’m looking for internship and entry-level software engineering roles.
-        </motion.p>
-        <motion.div {...item(3)} className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
-          <a href="#work" className="rounded-xl bg-fg px-6 py-3 text-center font-semibold text-bg transition hover:-translate-y-0.5">View selected work</a>
-          <a href={profile.resume} className="rounded-xl border border-line bg-surface px-6 py-3 text-center font-semibold transition hover:-translate-y-0.5">Download resume</a>
-          <a href="#contact" className="rounded-xl border border-line bg-surface px-6 py-3 text-center font-semibold transition hover:-translate-y-0.5">Get in touch</a>
-        </motion.div>
-        <motion.dl {...item(4)} className="mt-14 flex flex-wrap gap-x-12 gap-y-6">
-          {stats.map((s) => (
-            <div key={s.l}><dt className="font-display text-4xl font-medium">{s.v}</dt><dd className="text-sm text-muted">{s.l}</dd></div>
+    <section className="mx-auto max-w-5xl px-6 pb-16 pt-14 sm:pt-20">
+      <motion.p {...item(0)} className="font-mono text-sm text-accent">{profile.status}</motion.p>
+      <div className="mt-6 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <div>
+          <motion.h1 {...item(1)} className="font-display text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
+            I built the backend of a B2B wholesale platform with 2,000+ daily visitors.
+          </motion.h1>
+          <motion.p {...item(2)} className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+            Third-year Computer Science student with two full-stack internships. I also built a real-time chat system and a collaborative mind map, and I’m looking for internship and entry-level software engineering roles.
+          </motion.p>
+          <motion.div {...item(3)} className="mt-8 flex flex-wrap gap-3">
+            <a href="#work" className="rounded-lg bg-fg px-5 py-2.5 text-sm font-semibold text-bg">See projects</a>
+            <a href={profile.resume} className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold hover:border-accent">Resume</a>
+          </motion.div>
+        </div>
+        <motion.dl {...item(4)} className="divide-y divide-line border-y border-line text-sm">
+          {facts.map((f) => (
+            <div key={f.k} className="grid grid-cols-[5.5rem_1fr] gap-3 py-3">
+              <dt className="font-mono text-muted">{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
           ))}
         </motion.dl>
       </div>
