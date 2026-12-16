@@ -1,0 +1,27 @@
+---
+title: NexusGraph
+summary: An AI-powered knowledge graph engine that turns pasted notes into a structured concept tree, using an LLM to extract concepts and vector embeddings to merge duplicates across sources.
+stack: [Next.js, TypeScript, PostgreSQL, pgvector, Prisma, BullMQ, Redis, Gemini API]
+live: https://nexusgraph-3y7r.onrender.com
+github: https://github.com/Adity322/nexusgraph
+image: /projects/nexusgraph.png
+order: 4
+---
+
+## Overview
+NexusGraph takes unstructured notes and builds a concept tree from them. When the same idea appears in several sources, it is merged into one node that keeps a citation to every source it came from. It is a personal project, still in development.
+
+## What I built
+- **Background ingestion pipeline:** Text is saved first, then queued with BullMQ and Redis. A worker chunks it by paragraph, asks Gemini for a concept tree as strict JSON, and validates it with Zod. Bad LLM output is logged and skipped instead of crashing the job.
+- **Semantic deduplication:** Each concept is embedded (768 dimensions) and compared with existing nodes using pgvector cosine search on an HNSW index. A close match is merged and cited, and anything else becomes a new node under its parent.
+- **Citations and audit log:** Every node links to the sources that contributed to it, and each structural change is recorded in an append-only event table.
+- **Interactive canvas:** Concepts are shown on a canvas built with React Flow, where users can rename, restyle and delete nodes.
+- **Incremental layout:** Node positions are stored, so when new concepts arrive only they are placed. Existing nodes never move unless the user resets the layout.
+- **History and undo:** Renames, style changes, deletes and merges are listed in a History panel and can be undone with Ctrl/Cmd+Z. Deletes are soft, so a concept and its sub-concepts come back exactly where they were, and undoing a merge splits the concept back out.
+- **Reliability:** Jobs retry three times with exponential backoff, which rides out rate limits and temporary errors from the Gemini API.
+
+## A problem I solved
+My first merge threshold of 0.85 collapsed related but different concepts into one, because distinct concepts in the same domain scored between 0.85 and 0.91 similarity. I logged the nearest match and score for every concept and tuned against real data. Raising the threshold to 0.95 and tightening the extraction prompt (short noun-phrase labels, standard names, no filler words) gave a clean tree. In my test data, genuine duplicates scored 1.00 and the closest pair of different concepts scored about 0.90.
+
+## What I would do next
+Add file upload for PDFs and Markdown, and semantic search that returns the relevant part of the graph. I would also embed each label together with its parent's label, since embedding the label alone can merge vaguely named concepts by mistake.
