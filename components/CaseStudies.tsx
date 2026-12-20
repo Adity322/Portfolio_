@@ -76,7 +76,7 @@ export default function CaseStudies({ projects, standalone = false }: { projects
     <section id="case-studies" className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
       <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Selected case studies · {String(n).padStart(2, "0")}</p>
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-        <h2 className="font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+        <h2 className="font-display text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
           Work that made it to <em className="font-light italic text-fg/80">production.</em>
         </h2>
         <p className="max-w-md text-lg leading-relaxed text-muted lg:pb-3">

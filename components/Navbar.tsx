@@ -25,7 +25,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-6 text-sm text-neutral-800 lg:flex">
+        <ul className="hidden items-center gap-6 text-sm text-neutral-800 xl:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="inline-block transition duration-200 hover:-translate-y-1 hover:font-medium hover:text-neutral-950">{l.label}</a>
@@ -43,14 +43,14 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(!open)}
-            className="h-9 rounded-full border border-neutral-200 bg-neutral-100 px-4 text-sm text-neutral-900 transition hover:-translate-y-0.5 lg:hidden"
+            className="h-9 rounded-full border border-neutral-200 bg-neutral-100 px-4 text-sm text-neutral-900 transition hover:-translate-y-0.5 xl:hidden"
           >
             {open ? "Close" : "Menu"}
           </button>
         </div>
 
         {open && (
-          <div id="mobile-menu" className="absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-3xl border border-neutral-200 bg-white p-3 text-neutral-900 shadow-xl backdrop-blur-xl lg:hidden">
+          <div id="mobile-menu" className="absolute inset-x-0 top-[calc(100%+0.5rem)] max-h-[75vh] overflow-y-auto rounded-3xl border border-neutral-200 bg-white p-3 text-neutral-900 shadow-xl backdrop-blur-xl xl:hidden">
             <ul>
               {links.map((l) => (
                 <li key={l.href}>

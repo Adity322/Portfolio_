@@ -35,7 +35,7 @@ export default function InternshipPage() {
       <Reveal>
         <header className="mt-10 max-w-3xl">
           <p className={label}>Arinova Studio · Jun 2026 to Nov 2026</p>
-          <h1 className="mt-3 font-display text-5xl font-medium tracking-tight sm:text-6xl">Internship work</h1>
+          <h1 className="mt-3 font-display text-4xl font-medium tracking-tight sm:text-6xl">Internship work</h1>
           <p className="mt-6 text-lg leading-relaxed text-muted">
             What I built as a full-stack developer intern. These were live client projects, so client names and screenshots are left out.
           </p>

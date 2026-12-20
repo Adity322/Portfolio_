@@ -65,7 +65,7 @@ export default function Hero({ projectCount = 8 }: { projectCount?: number }) {
   return (
     <section className="mx-auto max-w-6xl px-6 pb-16 pt-12 sm:pt-16">
       <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-        <div className="lg:order-last">
+        <div className="order-last">
           <div className="relative">
             <FloatingProjects />
             <p className="pointer-events-none absolute -bottom-2 right-0 hidden text-right font-serif text-xl italic leading-snug text-muted lg:block">
@@ -78,7 +78,7 @@ export default function Hero({ projectCount = 8 }: { projectCount?: number }) {
             <span className="h-2 w-2 rounded-full bg-fg" />
             {profile.status}
           </motion.p>
-          <motion.h1 {...item(1)} className="mt-7 font-display text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl xl:text-7xl">
+          <motion.h1 {...item(1)} className="mt-7 font-display text-4xl font-bold leading-[1.06] tracking-tight sm:text-6xl xl:text-7xl">
             I build full-stack products that actually <em className="font-serif font-normal italic text-fg/80">ship.</em>
           </motion.h1>
           <motion.div {...item(2)} className="mt-6 min-h-[2.5rem]">
@@ -90,9 +90,9 @@ export default function Hero({ projectCount = 8 }: { projectCount?: number }) {
 
           <motion.dl {...item(4)} className="mt-9 flex divide-x divide-line">
             {stats.map((s, i) => (
-              <div key={s.l} className={i === 0 ? "pr-8" : "px-8"}>
-                <dt className="font-display text-4xl font-semibold sm:text-5xl">{s.n}</dt>
-                <dd className="mt-2 max-w-[9rem] text-xs font-medium uppercase tracking-[0.15em] text-muted">{s.l}</dd>
+              <div key={s.l} className={i === 0 ? "pr-4 sm:pr-8" : "px-4 sm:px-8"}>
+                <dt className="font-display text-3xl font-semibold sm:text-5xl">{s.n}</dt>
+                <dd className="mt-2 max-w-[6.5rem] text-[10px] font-medium uppercase tracking-[0.12em] text-muted sm:max-w-[9rem] sm:text-xs sm:tracking-[0.15em]">{s.l}</dd>
               </div>
             ))}
           </motion.dl>
@@ -108,7 +108,7 @@ export default function Hero({ projectCount = 8 }: { projectCount?: number }) {
           </motion.div>
 
           <motion.div {...item(6)} className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#work" className="inline-flex items-center gap-2 rounded-full bg-fg px-7 py-3.5 text-sm font-semibold text-bg transition hover:opacity-90">View My Work <span aria-hidden="true">→</span></a>
+            <a href="#work" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-semibold text-bg sm:px-7 sm:py-3.5 transition hover:opacity-90">View My Work <span aria-hidden="true">→</span></a>
             <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 text-sm font-semibold transition hover:border-fg/50">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
               Let&rsquo;s Work Together

@@ -57,12 +57,12 @@ export default function InternshipShowcase({ projects }: { projects: Project[] }
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_50%_at_60%_50%,rgba(255,255,255,0.07),transparent)]" />
 
-        <h2 className="absolute left-6 top-24 z-[300] font-mono text-xs uppercase tracking-[0.3em] text-muted sm:left-10">
+        <h2 className="absolute left-6 top-24 z-[300] max-w-[52%] font-mono text-[10px] uppercase leading-snug tracking-[0.2em] text-muted sm:left-10 sm:max-w-none sm:text-xs sm:tracking-[0.3em]">
           Internship work · Arinova Studio
         </h2>
         <a
           href="#about"
-          className="absolute right-6 top-24 z-[300] inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-5 py-2.5 text-sm font-semibold backdrop-blur transition hover:border-fg sm:right-10"
+          className="absolute right-6 top-24 z-[300] inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-2 text-xs font-semibold backdrop-blur sm:px-5 sm:py-2.5 sm:text-sm transition hover:border-fg sm:right-10"
         >
           Skip projects <span aria-hidden="true">⌄</span>
         </a>

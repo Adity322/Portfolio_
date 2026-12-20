@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <p className="mt-10 inline-block rounded-full border border-line px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.2em]">
         Full-stack · {internship ? "Internship" : "Personal project"}
       </p>
-      <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">{meta.title} — Case Study</h1>
+      <h1 className="mt-6 break-words font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">{meta.title} — Case Study</h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{meta.summary}</p>
       <p className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
         {meta.live && <a href={meta.live} target="_blank" rel="noreferrer" className="rounded-full bg-fg px-6 py-3 text-bg">View Live Project ↗</a>}

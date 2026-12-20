@@ -38,20 +38,20 @@ export default function LaptopShowcase({ projects }: { projects: Project[] }) {
     <section ref={ref} id="work" style={{ height: `${SECTION_VH + n * 80}vh` }} className="relative">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_55%,rgba(255,255,255,0.06),transparent)] dark:bg-[radial-gradient(60%_50%_at_70%_55%,rgba(255,255,255,0.08),transparent)]" />
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-4 px-6 pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-4 px-6 pt-16 sm:pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
           {/* left: copy */}
           <div className="relative z-10">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Selected work · in motion</p>
-            <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
               Products that ship, opened up.
             </h2>
-            <div className="mt-6 min-h-[11rem] max-w-md">
+            <div className="mt-4 min-h-[9rem] max-w-md sm:mt-6 sm:min-h-[11rem]">
               <AnimatePresence mode="wait">
                 {cur ? (
                   <motion.div key={cur.slug} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.3 }}>
                     <p className="font-mono text-xs tracking-widest text-muted">{String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</p>
                     <h3 className="mt-1 font-display text-xl font-medium">{cur.title}</h3>
-                    <p className="mt-2 text-muted">{cur.summary}</p>
+                    <p className="mt-2 line-clamp-3 text-muted sm:line-clamp-none">{cur.summary}</p>
                     <p className="mt-3 flex flex-wrap gap-2">
                       {cur.stack.slice(0, 5).map((s) => (
                         <span key={s} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted">{s}</span>
@@ -74,7 +74,7 @@ export default function LaptopShowcase({ projects }: { projects: Project[] }) {
           </div>
 
           {/* right: laptop */}
-          <div className="relative flex h-[22rem] items-center justify-center sm:h-[30rem] lg:h-[34rem]" style={{ perspective: "1600px" }}>
+          <div className="relative flex h-[17rem] items-center justify-center sm:h-[30rem] lg:h-[34rem]" style={{ perspective: "1600px" }}>
             <motion.div
               className="relative"
               style={{
