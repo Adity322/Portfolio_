@@ -3,6 +3,20 @@ title: Tech Engi
 summary: A platform for hiring engineers for projects. I built skill-based engineer matching with Ollama, an affiliate program and promo codes.
 stack: [Next.js, TypeScript, Prisma, PostgreSQL, Ollama]
 category: Client work
+image: /projects/tech-engi.png
+role: "Built skill-based engineer matching with Ollama, the affiliate program and promo codes."
+stackGroups:
+  - {title: Full stack, items: [Next.js, TypeScript]}
+  - {title: Database, items: [PostgreSQL, Prisma]}
+  - {title: AI matching, items: [Ollama]}
+problem: "A language model can't be trusted to search a whole list of engineers on its own."
+solution: "Matching is split in two stages: a plain skill filter shortlists the top 20, then Ollama ranks only that shortlist and replies in strict JSON. If Ollama fails, the API returns a clear error."
+outcome: "Clients get the 5 best-fit engineers for a project, and referral commissions, withdrawals and promo redemptions never credit or spend twice."
+architecture:
+  - {name: Client app, desc: "Project brief and required skills"}
+  - {name: Skill filter, desc: "Shortlists the top 20 engineers"}
+  - {name: Ollama ranking, desc: "Picks the best 5 as strict JSON"}
+  - {name: Payments logic, desc: "Commissions, withdrawals and promo codes in database transactions"}
 order: 4
 ---
 

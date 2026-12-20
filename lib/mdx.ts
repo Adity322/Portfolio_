@@ -7,6 +7,9 @@ const dir = path.join(process.cwd(), "content/projects");
 export type Project = {
   slug: string; title: string; summary: string; stack: string[];
   live?: string; github?: string; image?: string; category?: string; order: number;
+  role?: string; problem?: string; solution?: string; outcome?: string;
+  stackGroups?: { title: string; items: string[] }[];
+  architecture?: { name: string; desc: string }[];
 };
 
 export function getProjects(): Project[] {

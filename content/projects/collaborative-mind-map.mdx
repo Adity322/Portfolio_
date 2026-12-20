@@ -3,6 +3,18 @@ title: Collaborative Mind Map
 summary: A mind-mapping tool built on tldraw where several people edit the same canvas at once and see each other's names beside their cursors.
 stack: [Next.js, TypeScript, tldraw]
 category: Client work
+image: /projects/collaborative-mind-map.png
+role: "Built the shared mind-mapping canvas and live presence on top of tldraw."
+stackGroups:
+  - {title: Frontend, items: [Next.js, TypeScript]}
+  - {title: Canvas, items: [tldraw]}
+problem: "Several people needed to work on one canvas at the same time without losing track of who was doing what."
+solution: "Shared editing on tldraw so one person's changes show up for everyone, plus live presence so every cursor carries its owner's name."
+outcome: "Several collaborators edit the same mind map at once and see each other's names beside their cursors."
+architecture:
+  - {name: Canvas, desc: "tldraw mind map in a Next.js app"}
+  - {name: Shared state, desc: "Changes from one person appear for all"}
+  - {name: Presence, desc: "Named live cursors"}
 order: 3
 ---
 

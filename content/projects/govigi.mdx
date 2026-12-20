@@ -5,6 +5,9 @@ stack: [Next.js, React Native, Expo, Node.js, MongoDB, TypeScript]
 live: https://govigi-app.vercel.app
 github: https://github.com/Adity322
 image: /projects/govigi.png
+problem: "Retailers use both a web app and a mobile app, and both had to show the same live product listings and take orders the same way."
+solution: "Both clients talk to one Node.js and Express backend with Mongoose schemas, role-based access control and JSON checkout APIs, so products and orders have a single source of truth."
+outcome: "A retail ordering app deployed to Vercel through GitHub CI/CD, where retailers browse live listings and place orders from the web or the mobile app."
 order: 2
 ---
 
@@ -18,4 +21,7 @@ GoVigi lets retailers browse live product listings and place orders from either 
 - Deployment to Vercel through GitHub CI/CD.
 
 ## A problem I solved
-Explain one decision, for example how you kept web and mobile in sync against a single API.
+Retailers use both a web app and a mobile app, and both had to show the same live product listings and take orders the same way. Both clients talk to one Node.js and Express backend with Mongoose schemas, role-based access control and JSON checkout APIs, so products and orders have a single source of truth.
+
+## What I would do next
+Add automated tests for the checkout APIs, and share request and response types between the web and mobile clients so they can't drift apart.

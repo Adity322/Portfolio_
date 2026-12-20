@@ -87,7 +87,7 @@ export default function CaseStudies({ projects, standalone = false }: { projects
       <div className="mt-14 grid gap-8 sm:mt-20 lg:grid-cols-2 lg:gap-10 lg:pb-16">
         {items.map((p, i) => {
           const internship = p.category === "Client work";
-          const href = internship ? `/internship#${p.slug}` : `/projects/${p.slug}`;
+          const href = `/projects/${p.slug}`;
           return (
             // outer wrapper holds the static vertical offset so framer-motion's transforms don't override it
             <div key={p.slug} className={i % 2 === 1 ? "lg:translate-y-14" : ""}>
@@ -111,6 +111,7 @@ export default function CaseStudies({ projects, standalone = false }: { projects
                       <Cover p={p} i={i} />
                     )}
                     <span className="absolute left-4 top-4 rounded-full bg-neutral-900/85 px-3.5 py-1.5 font-mono text-sm text-white backdrop-blur">{String(i + 1).padStart(2, "0")}</span>
+                    {internship && p.image && <span className="absolute bottom-4 left-4 rounded-full bg-neutral-900/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur">Illustrative mockup · client project</span>}
                     <span className="absolute right-4 top-4 grid h-12 w-12 scale-90 place-items-center rounded-full bg-white text-xl text-neutral-900 opacity-0 shadow-lg transition duration-300 group-hover:scale-100 group-hover:opacity-100" aria-hidden="true">↗</span>
                   </div>
 

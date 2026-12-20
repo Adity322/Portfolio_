@@ -5,6 +5,9 @@ stack: [React, Node.js, Express, MongoDB, Socket.io]
 live: https://project-rental-platform.vercel.app
 github: https://github.com/Adity322/project-rental-platform
 image: /projects/rental.png
+problem: "Two people could try to book the same amenity time slot at the same moment, which would leave a double booking."
+solution: "Each booking is checked for time-slot conflicts before it is accepted, and Socket.io updates every user in real time so a slot shows as taken as soon as someone books it."
+outcome: "A multi-tenant app where tenants, owners and managers work in one place, deployed on Vercel and Render with MongoDB Atlas."
 order: 3
 ---
 
@@ -17,4 +20,7 @@ Tenants raise maintenance requests and book amenities, while owners and managers
 - JWT and bcrypt security, deployed to Vercel and Render with MongoDB Atlas.
 
 ## A problem I solved
-Walk through how you prevented double bookings, step by step.
+Two people could try to book the same amenity time slot at the same moment, which would leave a double booking. Each booking is checked for time-slot conflicts before it is accepted, and Socket.io updates every user in real time so a slot shows as taken as soon as someone books it.
+
+## What I would do next
+Add automated tests for the booking conflict logic, and reminders for upcoming bookings and maintenance updates.

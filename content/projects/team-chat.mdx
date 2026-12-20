@@ -3,6 +3,19 @@ title: Real-time Team Chat
 summary: A messaging module with direct messages, public and private channels, threads, notifications and typing indicators, built for a live client project.
 stack: [Next.js, React, TypeScript, Socket.IO]
 category: Client work
+image: /projects/team-chat.png
+role: "Built the real-time messaging module end to end: channels, threads, members, notifications and the chat API."
+stackGroups:
+  - {title: Frontend, items: [Next.js, React, TypeScript]}
+  - {title: Real-time, items: [Socket.IO]}
+problem: "Messages looked sent on the sender's screen but never reached the receiver."
+solution: "The interface marked a message as sent and broadcast it before the server had saved it. The flow is now save, then broadcast, then confirm, and the message shows as sending until the server confirms."
+outcome: "A messaging system used on a live client project, where the sender's view now matches what the receiver gets."
+architecture:
+  - {name: Chat UI, desc: "DMs, channels, threads and typing indicators"}
+  - {name: Chat API, desc: "Messages, threads, members and notifications"}
+  - {name: Socket.IO, desc: "Delivers saved messages to everyone instantly"}
+  - {name: Visibility rules, desc: "Private channels enforced on the server"}
 order: 2
 ---
 

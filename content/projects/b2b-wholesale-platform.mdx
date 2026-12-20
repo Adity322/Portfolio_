@@ -3,6 +3,20 @@ title: B2B Wholesale Platform
 summary: A wholesale ordering platform for admins, vendors and retailers serving roughly 1,000 to 2,000 daily visitors. I built the entire backend.
 stack: [Next.js, TypeScript, Prisma, PostgreSQL, Redis]
 category: Client work
+image: /projects/b2b-wholesale-platform.png
+role: "Built the entire backend: APIs, database, role-based access, Minimum Order Quantity rules, GST logic, authentication and rate limiting."
+stackGroups:
+  - {title: Backend, items: [Next.js, TypeScript, Prisma]}
+  - {title: Database, items: [PostgreSQL]}
+  - {title: Caching & security, items: [Redis, JWT, Role-based guards]}
+problem: "Clothing categories carry different GST rates, so one flat rate would make invoices wrong."
+solution: "GST became a property of the category, set when the category is created, with a 5% default. Billing always finds a valid rate and it is only entered once."
+outcome: "A live wholesale platform serving roughly 1,000 to 2,000 visitors a day."
+architecture:
+  - {name: Web app, desc: "Admin, vendor and retailer views"}
+  - {name: API layer, desc: "Role-specific guards and JWT auth"}
+  - {name: Data layer, desc: "PostgreSQL through Prisma"}
+  - {name: Rate limiting, desc: "Redis sliding window on login and registration"}
 order: 1
 ---
 

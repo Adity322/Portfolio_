@@ -13,7 +13,7 @@ export default function Home() {
   const projects = getProjects().filter((p) => p.category !== "Client work");
   return (
     <main>
-      <Hero />
+      <Hero projectCount={getProjects().length} />
       <LaptopShowcase projects={projects} />
       <div className="border-t border-line">
         <section id="experience" className={`${wrap} ${row}`}>

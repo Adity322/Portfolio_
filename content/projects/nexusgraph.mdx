@@ -5,6 +5,9 @@ stack: [Next.js, TypeScript, PostgreSQL, pgvector, Prisma, BullMQ, Redis, Gemini
 live: https://nexusgraph-3y7r.onrender.com
 github: https://github.com/Adity322/nexusgraph
 image: /projects/nexusgraph.png
+problem: "My first merge threshold of 0.85 collapsed related but different concepts into one node, because distinct concepts in the same domain scored between 0.85 and 0.91 similarity."
+solution: "I logged the nearest match and score for every concept and tuned against real data. Raising the threshold to 0.95 and tightening the extraction prompt (short noun-phrase labels, standard names, no filler words) fixed it."
+outcome: "A clean concept tree. In my test data, genuine duplicates scored 1.00 and the closest pair of different concepts scored about 0.90. The project is still in development."
 order: 4
 ---
 
@@ -21,7 +24,7 @@ NexusGraph takes unstructured notes and builds a concept tree from them. When th
 - **Reliability:** Jobs retry three times with exponential backoff, which rides out rate limits and temporary errors from the Gemini API.
 
 ## A problem I solved
-My first merge threshold of 0.85 collapsed related but different concepts into one, because distinct concepts in the same domain scored between 0.85 and 0.91 similarity. I logged the nearest match and score for every concept and tuned against real data. Raising the threshold to 0.95 and tightening the extraction prompt (short noun-phrase labels, standard names, no filler words) gave a clean tree. In my test data, genuine duplicates scored 1.00 and the closest pair of different concepts scored about 0.90.
+My first merge threshold of 0.85 collapsed related but different concepts into one node, because distinct concepts in the same domain scored between 0.85 and 0.91 similarity. I logged the nearest match and score for every concept and tuned against real data. Raising the threshold to 0.95 and tightening the extraction prompt (short noun-phrase labels, standard names, no filler words) fixed it.
 
 ## What I would do next
 Add file upload for PDFs and Markdown, and semantic search that returns the relevant part of the graph. I would also embed each label together with its parent's label, since embedding the label alone can merge vaguely named concepts by mistake.
