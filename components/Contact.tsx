@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Reveal from "@/components/Reveal";
+import TiltCard from "@/components/TiltCard";
 import { profile } from "@/lib/data";
 
 const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -45,18 +46,19 @@ export default function Contact() {
 
       <div className="mt-14 grid items-start gap-5 lg:grid-cols-[1fr_2.1fr]">
         <Reveal>
-          <div className="rounded-3xl border border-line border-l-[6px] border-l-fg bg-surface p-7 sm:p-9">
+          <TiltCard className="rounded-3xl border border-line border-l-[6px] border-l-fg bg-surface p-7 hover:border-l-fg sm:p-9" tilt={12}>
             <h3 className="font-display text-2xl font-bold tracking-tight">Contact Info</h3>
             <p className="mt-5 leading-relaxed text-muted">Fill out the form and I will get back to you soon.</p>
             <a href={`mailto:${profile.email}`} className="mt-6 flex items-center gap-4 font-semibold">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-bg"><Mail className="h-5 w-5" /></span>
               <span className="break-all text-sm sm:text-base">{profile.email}</span>
             </a>
-          </div>
+          </TiltCard>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <form onSubmit={onSubmit} className="rounded-3xl border border-line bg-surface p-6 sm:p-9">
+          <TiltCard className="rounded-3xl border border-line bg-surface p-6 sm:p-9" tilt={6} move={6} scale={1.015}>
+          <form onSubmit={onSubmit}>
             <div className="grid gap-4 sm:grid-cols-2">
               <input required value={form.name} onChange={set("name")} placeholder="Your Name" className={field} />
               <input required type="email" value={form.email} onChange={set("email")} placeholder="Email Address" className={field} />
@@ -75,6 +77,7 @@ export default function Contact() {
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className="rounded-lg border border-line px-4 py-2 hover:border-fg">LinkedIn</a>
             </div>
           </form>
+          </TiltCard>
         </Reveal>
       </div>
     </section>

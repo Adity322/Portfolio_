@@ -62,7 +62,7 @@ export default function FloatingProjects() {
     <div
       onMouseMove={reduce ? undefined : onMove}
       onMouseLeave={reduce ? undefined : onLeave}
-      className="relative mx-auto h-[26rem] w-full max-w-md sm:h-[28rem] lg:h-[30rem] lg:max-w-none"
+      className="relative isolate z-0 mx-auto h-[26rem] w-full max-w-md sm:h-[28rem] lg:h-[30rem] lg:max-w-none"
       aria-label="Selected projects"
     >
       {cards.map((c) => (

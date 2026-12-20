@@ -11,17 +11,25 @@ export default function SkillCard({ title, items }: { title: string; items: stri
   const py = useMotionValue(0);
   const rotateY = useSpring(px, { stiffness: 170, damping: 17, mass: 0.4 });
   const rotateX = useSpring(py, { stiffness: 170, damping: 17, mass: 0.4 });
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(mx, { stiffness: 170, damping: 17, mass: 0.4 });
+  const y = useSpring(my, { stiffness: 170, damping: 17, mass: 0.4 });
 
   const onMove = (e: React.MouseEvent) => {
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    px.set(((e.clientX - r.left) / r.width - 0.5) * 5);
-    py.set(-((e.clientY - r.top) / r.height - 0.5) * 5);
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    px.set(nx * 24);
+    py.set(-ny * 24);
+    mx.set(nx * 20);
+    my.set(ny * 20 - 4);
     el.style.setProperty("--mx", `${e.clientX - r.left}px`);
     el.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
-  const onLeave = () => { px.set(0); py.set(0); };
+  const onLeave = () => { px.set(0); py.set(0); mx.set(0); my.set(0); };
 
   return (
     <div style={{ perspective: 1000 }} className="h-full">
@@ -29,9 +37,9 @@ export default function SkillCard({ title, items }: { title: string; items: stri
         ref={ref}
         onMouseMove={reduce ? undefined : onMove}
         onMouseLeave={reduce ? undefined : onLeave}
-        whileHover={reduce ? undefined : { scale: 1.025, y: -4 }}
+        whileHover={reduce ? undefined : { scale: 1.04 }}
         transition={{ type: "spring", stiffness: 240, damping: 20 }}
-        style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+        style={reduce ? undefined : { rotateX, rotateY, x, y, transformStyle: "preserve-3d" }}
         className="group relative h-full overflow-hidden rounded-2xl border border-line bg-surface p-5 transition-[box-shadow,border-color] duration-300 [--spot:rgba(0,0,0,0.08)] dark:[--spot:rgba(255,255,255,0.2)] hover:border-[color-mix(in_srgb,var(--text)_70%,transparent)] hover:shadow-[0_0_36px_-6px_var(--spot),0_22px_36px_-16px_rgba(0,0,0,0.7)]"
       >
         <span

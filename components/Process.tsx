@@ -35,7 +35,7 @@ export default function Process() {
         <span aria-hidden="true" className="absolute inset-x-0 top-[50px] hidden h-px bg-line lg:block" />
         {steps.map((s, i) => (
           <Reveal key={s.n} delay={i * 0.06} className="h-full">
-            <TiltCard className="h-full rounded-2xl border border-line bg-surface text-center" tilt={4}>
+            <TiltCard className="h-full rounded-2xl border border-line bg-surface text-center" tilt={12}>
               <div className="flex h-[50px] justify-center border-b border-line pt-[19px]">
                 <span className="grid h-[30px] w-[30px] place-items-center rounded-full border-2 border-fg bg-surface font-mono text-[11px] font-bold">
                   {s.n}

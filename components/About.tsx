@@ -36,7 +36,7 @@ export default function About() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <TiltCard className="rounded-3xl border border-line bg-surface p-7 sm:p-8" tilt={6}>
+          <TiltCard className="rounded-3xl border border-line bg-surface p-7 sm:p-8" tilt={12}>
             <h3 className="flex items-center gap-3 font-display text-xl font-semibold"><span className="h-3 w-3 rounded-full bg-fg" />What I focus on</h3>
             <ul className="mt-6 space-y-4">
               {focus.map((f) => (

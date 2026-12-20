@@ -36,7 +36,7 @@ export default function Education() {
       <div className="mt-14 grid gap-4 md:grid-cols-2">
         {education.map((e, i) => (
           <Reveal key={e.degree} delay={i * 0.08} className={odd && i === education.length - 1 ? "md:col-span-2" : ""}>
-            <TiltCard className="h-full rounded-3xl border border-line bg-surface p-6 sm:p-8" tilt={4}>
+            <TiltCard className="h-full rounded-3xl border border-line bg-surface p-6 sm:p-8" tilt={12}>
               <div className="flex items-start justify-between gap-4">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-line bg-bg">
                   {icons[e.icon] ?? icons.cap}

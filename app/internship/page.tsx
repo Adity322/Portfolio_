@@ -7,7 +7,7 @@ export const metadata = {
   description: "Projects I built during my full-stack developer internship at Arinova Studio.",
 };
 
-const label = "font-mono text-sm text-accent";
+const label = "font-mono text-sm text-muted";
 const inline = { p: ({ children }: { children?: React.ReactNode }) => <>{children}</> };
 
 function splitSections(content: string) {
@@ -29,7 +29,7 @@ export default function InternshipPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
-      <a href="/case-studies" className="text-sm text-accent hover:underline">← All case studies</a>
+      <a href="/case-studies" className="text-sm text-muted transition hover:text-fg hover:underline">← All case studies</a>
 
       <Reveal>
         <header className="mt-10 max-w-3xl">
@@ -47,7 +47,7 @@ export default function InternshipPage() {
 
       <p className="mt-10 flex flex-wrap gap-2 lg:hidden">
         {projects.map((p) => (
-          <a key={p.slug} href={`#${p.slug}`} className="rounded-full border border-line bg-surface px-4 py-1.5 text-sm hover:border-accent hover:text-accent">
+          <a key={p.slug} href={`#${p.slug}`} className="rounded-full border border-line bg-surface px-4 py-1.5 text-sm transition hover:-translate-y-0.5 hover:border-fg">
             {p.title}
           </a>
         ))}
@@ -60,7 +60,7 @@ export default function InternshipPage() {
             <ol className="space-y-1 border-l border-line">
               {projects.map((p, i) => (
                 <li key={p.slug}>
-                  <a href={`#${p.slug}`} className="-ml-px block border-l border-transparent py-2 pl-4 text-sm text-muted transition hover:border-accent hover:text-fg">
+                  <a href={`#${p.slug}`} className="-ml-px block border-l border-transparent py-2 pl-4 text-sm text-muted transition hover:border-fg hover:text-fg">
                     <span className="mr-2 font-mono text-xs">{String(i + 1).padStart(2, "0")}</span>{p.title}
                   </a>
                 </li>
@@ -84,7 +84,7 @@ export default function InternshipPage() {
                   <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{p.summary}</p>
                   <p className="mt-5 flex flex-wrap gap-2">
                     {p.stack.map((s) => (
-                      <span key={s} className="rounded-full bg-soft px-3 py-1 font-mono text-xs text-accent">{s}</span>
+                      <span key={s} className="rounded-full border border-line bg-bg px-3 py-1 font-mono text-xs text-fg">{s}</span>
                     ))}
                   </p>
 
@@ -96,7 +96,7 @@ export default function InternshipPage() {
                           <ul className="grid gap-3 sm:grid-cols-2">
                             {bullets(s.body).map((b) => (
                               <li key={b} className="flex gap-3 rounded-xl border border-line bg-bg p-4 text-[15px] leading-relaxed text-muted [&_strong]:font-semibold [&_strong]:text-fg">
-                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fg" />
                                 <span><MDXRemote source={b} components={inline} /></span>
                               </li>
                             ))}
@@ -106,7 +106,7 @@ export default function InternshipPage() {
                     }
                     if (s.title.startsWith("A problem")) {
                       return (
-                        <section key={s.title} className="mt-8 rounded-2xl border-l-4 border-accent bg-soft p-6">
+                        <section key={s.title} className="mt-8 rounded-2xl border-l-4 border-fg bg-bg p-6">
                           <h3 className={`${label} mb-3`}>A problem I solved</h3>
                           <div className="leading-relaxed text-fg/90"><MDXRemote source={s.body} /></div>
                         </section>
