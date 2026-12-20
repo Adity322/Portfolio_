@@ -41,10 +41,10 @@ export const experience = [
 export const skills = [
   { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML", "CSS"] },
   { group: "Backend", items: ["Node.js", "Express", "REST APIs", "Prisma", "JWT"] },
-  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "C++"] },
+  { group: "Languages", items: ["JavaScript", "TypeScript", "C++"] },
   { group: "Databases", items: ["PostgreSQL", "MongoDB", "Redis"] },
   { group: "Real-Time", items: ["Socket.IO", "WebSockets"] },
-  { group: "DevOps & Tools", items: ["Docker", "Git", "GitHub", "CI/CD", "Vercel", "Render", "Postman"] },
+  { group: "DevOps & Tools", items: ["Docker", "Git", "GitHub", "Vercel", "Render", "Postman"] },
 ];
 
 export const alsoComfortable =
