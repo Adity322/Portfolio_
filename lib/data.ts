@@ -39,11 +39,15 @@ export const experience = [
 ];
 
 export const skills = [
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML", "CSS"] },
+  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "Prisma", "JWT"] },
   { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "C++"] },
-  { group: "Frontend", items: ["Html", "Css", "React", "Next.js", "Tailwind CSS"] },
-  { group: "Backend", items: ["Node.js", "Express", "REST API design", "JWT", "Socket.IO", "WebSockets"] },
-  { group: "Data", items: ["PostgreSQL", "MongoDB", "Redis", "Prisma"] },
-  { group: "Tooling", items: ["Git", "Docker", "Vercel", "Render", "Postman",] },
+  { group: "Databases", items: ["PostgreSQL", "MongoDB", "Redis"] },
+  { group: "Real-Time", items: ["Socket.IO", "WebSockets"] },
+  { group: "DevOps & Tools", items: ["Docker", "Git", "GitHub", "Vercel", "Render", "Postman"] },
 ];
+
+export const alsoComfortable =
+  "Mongoose, Ollama, authentication (JWT / role-based access), and building collaborative real-time canvases.";
 
 //export const exploring = ["LLM-powered features", "AI agents", "Workflow automation"];

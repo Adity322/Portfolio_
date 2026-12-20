@@ -3,8 +3,10 @@ import EmailButton from "@/components/EmailButton";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
 import LaptopShowcase from "@/components/LaptopShowcase";
+import Process from "@/components/Process";
+import Skills from "@/components/Skills";
 import { getProjects } from "@/lib/mdx";
-import { profile, skills } from "@/lib/data";
+import { profile } from "@/lib/data";
 
 const wrap = "mx-auto max-w-5xl px-6";
 const row = "grid gap-6 py-16 md:grid-cols-[9rem_1fr] md:gap-10";
@@ -19,19 +21,8 @@ export default function Home() {
       <Experience />
       <About />
 
-      <div className="border-t border-line">
-        <section id="skills" className={`${wrap} ${row}`}>
-          <h2 className={label}>Skills</h2>
-          <dl className="divide-y divide-line border-y border-line">
-            {skills.map((s) => (
-              <div key={s.group} className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-6">
-                <dt className="font-mono text-sm text-muted">{s.group}</dt>
-                <dd>{s.items.join(" · ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </div>
+      <Skills />
+      <Process />
 
       <div className="border-t border-line">
         <section className={`${wrap} ${row}`}>
