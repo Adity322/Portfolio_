@@ -44,10 +44,23 @@ export const skills = [
   { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "C++"] },
   { group: "Databases", items: ["PostgreSQL", "MongoDB", "Redis"] },
   { group: "Real-Time", items: ["Socket.IO", "WebSockets"] },
-  { group: "DevOps & Tools", items: ["Docker", "Git", "GitHub", "Vercel", "Render", "Postman"] },
+  { group: "DevOps & Tools", items: ["Docker", "Git", "GitHub", "CI/CD", "Vercel", "Render", "Postman"] },
 ];
 
 export const alsoComfortable =
-  "Mongoose, Ollama, authentication (JWT / role-based access), and building collaborative real-time canvases.";
+  "Mongoose, Ollama, authentication (JWT / role-based access), CI/CD pipelines, and building collaborative real-time canvases.";
 
 //export const exploring = ["LLM-powered features", "AI agents", "Workflow automation"];
+
+export const education = [
+  {
+    icon: "cap",
+    period: "Expected 2028",
+    badge: "Pursuing",
+    degree: "B.Tech in Computer Science",
+    school: "BRCM College of Engineering & Technology",
+    text: "Third-year Computer Science student, building full-stack products alongside coursework through internships at Arinova Studio and 3Skill.",
+    tags: ["Computer Science", "Full-Stack Development", "Internships"],
+  },
+  // Add more entries here (school, intermediate, etc.). icon: "cap" | "award" | "book" | "pin"
+];

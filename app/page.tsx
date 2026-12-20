@@ -1,4 +1,5 @@
 import About from "@/components/About";
+import Education from "@/components/Education";
 import EmailButton from "@/components/EmailButton";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
@@ -23,6 +24,7 @@ export default function Home() {
 
       <Skills />
       <Process />
+      <Education />
 
       <div className="border-t border-line">
         <section className={`${wrap} ${row}`}>
