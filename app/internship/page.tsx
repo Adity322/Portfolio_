@@ -1,5 +1,6 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Reveal from "@/components/Reveal";
+import TiltCard from "@/components/TiltCard";
 import { getProject, getProjects } from "@/lib/mdx";
 
 export const metadata = {
@@ -74,7 +75,8 @@ export default function InternshipPage() {
             const sections = splitSections(getProject(p.slug)?.content ?? "").filter((s) => s.title !== "Overview");
             return (
               <Reveal key={p.slug}>
-                <article id={p.slug} className="scroll-mt-24 rounded-3xl border border-line bg-surface p-7 sm:p-10">
+                <article id={p.slug} className="scroll-mt-24">
+                  <TiltCard className="rounded-3xl border border-line bg-surface p-7 sm:p-10" tilt={4} move={5} scale={1.012}>
                   <div className="flex items-center gap-3 font-mono text-sm text-muted">
                     <span>{String(i + 1).padStart(2, "0")}</span>
                     <span className="h-px w-8 bg-line" />
@@ -95,9 +97,13 @@ export default function InternshipPage() {
                           <h3 className={`${label} mb-4`}>What I built</h3>
                           <ul className="grid gap-3 sm:grid-cols-2">
                             {bullets(s.body).map((b) => (
-                              <li key={b} className="flex gap-3 rounded-xl border border-line bg-bg p-4 text-[15px] leading-relaxed text-muted [&_strong]:font-semibold [&_strong]:text-fg">
-                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fg" />
-                                <span><MDXRemote source={b} components={inline} /></span>
+                              <li key={b}>
+                                <TiltCard className="h-full rounded-xl border border-line bg-bg p-4" tilt={10} move={6}>
+                                  <div className="flex gap-3 text-[15px] leading-relaxed text-muted [&_strong]:font-semibold [&_strong]:text-fg">
+                                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fg" />
+                                    <span><MDXRemote source={b} components={inline} /></span>
+                                  </div>
+                                </TiltCard>
                               </li>
                             ))}
                           </ul>
@@ -106,9 +112,11 @@ export default function InternshipPage() {
                     }
                     if (s.title.startsWith("A problem")) {
                       return (
-                        <section key={s.title} className="mt-8 rounded-2xl border-l-4 border-fg bg-bg p-6">
-                          <h3 className={`${label} mb-3`}>A problem I solved</h3>
-                          <div className="leading-relaxed text-fg/90"><MDXRemote source={s.body} /></div>
+                        <section key={s.title} className="mt-8">
+                          <TiltCard className="rounded-2xl border border-line border-l-4 border-l-fg bg-bg p-6 hover:border-l-fg" tilt={6} move={5} scale={1.02}>
+                            <h3 className={`${label} mb-3`}>A problem I solved</h3>
+                            <div className="leading-relaxed text-fg/90"><MDXRemote source={s.body} /></div>
+                          </TiltCard>
                         </section>
                       );
                     }
@@ -119,6 +127,7 @@ export default function InternshipPage() {
                       </section>
                     );
                   })}
+                  </TiltCard>
                 </article>
               </Reveal>
             );
