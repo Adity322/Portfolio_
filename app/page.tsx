@@ -1,9 +1,10 @@
+import About from "@/components/About";
 import EmailButton from "@/components/EmailButton";
+import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
 import LaptopShowcase from "@/components/LaptopShowcase";
-import Reveal from "@/components/Reveal";
 import { getProjects } from "@/lib/mdx";
-import { experience, profile, skills } from "@/lib/data";
+import { profile, skills } from "@/lib/data";
 
 const wrap = "mx-auto max-w-5xl px-6";
 const row = "grid gap-6 py-16 md:grid-cols-[9rem_1fr] md:gap-10";
@@ -15,24 +16,8 @@ export default function Home() {
     <main>
       <Hero projectCount={getProjects().length} />
       <LaptopShowcase projects={projects} />
-      <div className="border-t border-line">
-        <section id="experience" className={`${wrap} ${row}`}>
-          <h2 className={label}>Experience</h2>
-          <div className="space-y-10">
-            {experience.map((e) => (
-              <Reveal key={e.company}>
-                <article>
-                  <p className="font-mono text-sm text-muted">{e.period}</p>
-                  <h3 className="mt-1 font-display text-xl font-medium">{e.title}, {e.company}</h3>
-                  <ul className="mt-3 max-w-2xl list-disc space-y-2 pl-5 text-muted marker:text-accent">
-                    {e.points.map((pt) => <li key={pt}>{pt}</li>)}
-                  </ul>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      </div>
+      <Experience />
+      <About />
 
       <div className="border-t border-line">
         <section id="skills" className={`${wrap} ${row}`}>

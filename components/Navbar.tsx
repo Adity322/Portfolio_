@@ -7,6 +7,7 @@ const links = [
   { href: "/case-studies", label: "Case studies" },
   { href: "/internship", label: "Internship work" },
   { href: "/#experience", label: "Experience" },
+  { href: "/#about", label: "About" },
   { href: "/#skills", label: "Skills" },
   { href: "/#contact", label: "Contact" },
 ];

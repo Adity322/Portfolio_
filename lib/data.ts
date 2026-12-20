@@ -15,6 +15,7 @@ export const experience = [
     company: "Arinova Studio",
     title: "Full Stack Developer Intern",
     period: "Jun 2026 to Nov 2026",
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Redis", "Socket.IO", "Ollama", "JWT"],
     points: [
       "Built the entire backend of a B2B wholesale platform for admins, vendors and retailers, serving 2,000+ daily visitors, with role-based access, Minimum Order Quantity rules and category-based GST billing.",
       "Built a real-time team chat system with direct messages, channels, threads, notifications and typing indicators.",
@@ -28,6 +29,7 @@ export const experience = [
     company: "3Skill",
     title: "Full Stack Developer Intern",
     period: "Jan 2026 to Mar 2026",
+    tags: ["MERN", "MongoDB", "JWT", "GitHub CI/CD", "Render", "Vercel"],
     points: [
       "Owned the full lifecycle of MERN applications, deployed on Render and Vercel through GitHub CI/CD with zero rollbacks.",
       "Cut API response time by about 20% by removing redundant database round-trips and adding JWT authentication.",
