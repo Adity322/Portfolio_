@@ -32,8 +32,11 @@ function StackCard({ project, i, n, progress }: { project: Project; i: number; n
       <img src={project.image} alt={`${project.title} preview`} className="h-full w-full object-cover" draggable={false} />
       <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/25" />
       <span className="pointer-events-none absolute bottom-3 left-3 right-3 rounded-lg bg-black/75 px-3 py-1.5 text-center text-[10px] font-medium leading-snug text-white backdrop-blur sm:text-xs">
-        Illustrative mockup with sample data — not the real client project.
-      </span>
+  Illustrative mockup with sample data
+  <span className="block text-white/70">
+    UI differs from the original · client project, actual interface not shown
+  </span>
+</span>
     </motion.a>
   );
 }
