@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import MobileMenu from "@/components/MobileMenu";
-import ThemeToggle from "@/components/ThemeToggle";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
 
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
@@ -21,26 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="font-sans text-base leading-relaxed antialiased">
-        <header className="sticky top-0 z-20 border-b border-line bg-bg/80 backdrop-blur-md">
-          <nav className="flex h-16 w-full items-center justify-between px-4 sm:px-8 lg:px-12">
-            <a href="/" className="whitespace-nowrap font-display text-xl font-medium sm:text-2xl">
-              <span className="sm:hidden">Aditya</span>
-              <span className="hidden sm:inline">Aditya Kumar Singh</span>
-              <span className="text-accent">.</span>
-            </a>
-            <div className="flex items-center gap-4 text-sm text-muted sm:gap-6">
-              <div className="hidden items-center gap-6 sm:flex">
-                <a className="hover:text-fg" href="/#work">Projects</a>
-                <a className="hover:text-fg" href="/internship">Internship work</a>
-                <a className="hover:text-fg" href="/#experience">Experience</a>
-                <a className="hover:text-fg" href="/#skills">Skills</a>
-                <a className="hover:text-fg" href="/#contact">Contact</a>
-              </div>
-              <MobileMenu />
-              <ThemeToggle />
-            </div>
-          </nav>
-        </header>
+        <Navbar />
         {children}
         <footer className="mx-auto max-w-5xl px-6 py-8 text-sm text-muted">© {new Date().getFullYear()} Aditya Kumar Singh</footer>
       </body>

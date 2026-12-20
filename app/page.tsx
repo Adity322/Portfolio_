@@ -1,6 +1,6 @@
 import EmailButton from "@/components/EmailButton";
 import Hero from "@/components/Hero";
-import ProjectAccordion from "@/components/ProjectAccordion";
+import LaptopShowcase from "@/components/LaptopShowcase";
 import Reveal from "@/components/Reveal";
 import { getProjects } from "@/lib/mdx";
 import { experience, profile, skills } from "@/lib/data";
@@ -14,23 +14,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
-
-      <div className="border-t border-line">
-        <section id="work" className={`${wrap} ${row}`}>
-          <h2 className={label}>Projects</h2>
-          <Reveal>
-            <ProjectAccordion projects={projects} />
-            <a href="/internship" className="mt-6 flex items-center justify-between gap-6 border-b border-line pb-5 hover:text-accent">
-              <span>
-                <span className="block font-display text-xl font-medium">Internship work</span>
-                <span className="text-sm text-muted">B2B platform, real-time chat, mind map and Tech Engi at Arinova Studio</span>
-              </span>
-              <span className="whitespace-nowrap text-sm font-semibold text-accent">Read more →</span>
-            </a>
-          </Reveal>
-        </section>
-      </div>
-
+      <LaptopShowcase projects={projects} />
       <div className="border-t border-line">
         <section id="experience" className={`${wrap} ${row}`}>
           <h2 className={label}>Experience</h2>
@@ -77,7 +61,6 @@ export default function Home() {
         <section id="contact" className={`${wrap} ${row}`}>
           <h2 className={label}>Contact</h2>
           <div>
-            <p className="font-display text-3xl font-medium tracking-tight sm:text-4xl">Open to internships and entry-level roles.</p>
             <p className="mt-6 flex flex-wrap gap-3">
               <EmailButton className="rounded-lg bg-fg px-5 py-2.5 text-sm font-semibold text-bg" />
               <a href={profile.github} className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold hover:border-accent">GitHub</a>

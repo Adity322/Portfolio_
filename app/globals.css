@@ -10,7 +10,7 @@
   --bg:#0d0d11; --surface:#16161c; --text:#f2f2f5; --muted:#9a9aa8; --line:#25252d;
   --accent:#f59a62; --accent2:#f59a62; --soft:#2a1a12;
 }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
 body { background: var(--bg); color: var(--text); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 

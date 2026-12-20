@@ -29,7 +29,7 @@ export default function InternshipPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
-      <a href="/" className="text-sm text-accent hover:underline">Back to home</a>
+      <a href="/case-studies" className="text-sm text-accent hover:underline">← All case studies</a>
 
       <Reveal>
         <header className="mt-10 max-w-3xl">

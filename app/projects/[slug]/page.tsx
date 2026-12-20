@@ -17,7 +17,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { meta, content } = p;
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
-      <a href="/#work" className="text-sm text-accent hover:underline">Back to projects</a>
+      <a href="/case-studies" className="text-sm text-accent hover:underline">← All case studies</a>
       <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{meta.title}</h1>
       <p className="mt-4 text-lg text-muted">{meta.summary}</p>
       <p className="mt-4 text-sm text-muted">{meta.stack.join(", ")}</p>
